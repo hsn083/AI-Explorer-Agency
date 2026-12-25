@@ -7,6 +7,14 @@ import ServiceIcon from "@/components/ServiceIcon";
 import TeamPhoto from "@/components/TeamPhoto";
 import { services, projects, teamMembers } from "@/lib/data";
 
+const reviews = [
+  { image: "/assets/reviews/review-01.jpg", width: 768, height: 1506 },
+  { image: "/assets/reviews/review-02.jpg", width: 768, height: 1416 },
+  { image: "/assets/reviews/review-03.jpg", width: 768, height: 1502 },
+  { image: "/assets/reviews/review-04.jpg", width: 720, height: 1410 },
+  { image: "/assets/reviews/review-05.jpg", width: 720, height: 1424 },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -283,6 +291,46 @@ export default function HomePage() {
                     </Link>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="divider-line"></div>
+
+        {/* CLIENT REVIEWS */}
+        <section id="reviews" className="reviews">
+          <div className="section-container">
+            <div className="section-heading">
+              <span className="section-eyebrow">WHAT OUR CLIENTS SAY</span>
+              <h2 className="section-title">
+                Client <span>Reviews</span>
+              </h2>
+              <p className="section-description">
+                A few kind words and conversations shared by our clients.
+              </p>
+            </div>
+
+            <div className="reviews-grid">
+              {reviews.map((review, index) => (
+                <a
+                  className="review-card"
+                  href={review.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open client review screenshot ${index + 1}`}
+                  key={review.image}
+                >
+                  <Image
+                    src={review.image}
+                    alt={`WhatsApp client review conversation ${index + 1}`}
+                    width={review.width}
+                    height={review.height}
+                    sizes="(max-width: 650px) 45vw, (max-width: 1024px) 30vw, 18vw"
+                    className="review-image"
+                    quality={80}
+                  />
+                </a>
               ))}
             </div>
           </div>
